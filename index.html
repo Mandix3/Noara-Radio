@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noara Music / Radio — Link Hub (Animated)</title>
+  <meta name="description" content="Noara Music / Radio — Të gjitha linket: albume, Spotify, YouTube, TikTok, Instagram, kontakt." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#6a11cb; /* violet */
+      --bg2:#2575fc; /* blue */
+      --txt:#f6f7fb;
+      --muted:#cbd5e1;
+      --accent:#ffb703; /* golden */
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --radius:20px;
+      --glass:rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:"Outfit",system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--txt);
+      background: radial-gradient(1200px 800px at 85% -10%, #ff6a00 0%, transparent 60%),
+                  radial-gradient(900px 700px at -10% 120%, #00ffd0 0%, transparent 60%),
+                  linear-gradient(120deg,var(--bg1),var(--bg2));
+      background-attachment: fixed;
+      overflow-x:hidden;
+    }
+    /* animated background fog */
+    .bg-wave{position:fixed; inset:-20vmax; filter:blur(90px); opacity:.35; pointer-events:none; mix-blend:screen; animation: drift 30s linear infinite alternate}
+    .bg-wave:nth-child(2){animation-duration: 45s; transform: rotate(30deg)}
+    @keyframes drift{from{transform:translateY(-4vmax) rotate(-8deg)} to{transform:translateY(4vmax) rotate(8deg)}}
+
+    .wrap{min-height:100%; display:grid; place-items:center; padding:32px}
+    .card{
+      width:min(820px, 95vw);
+      background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:26px; box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      padding:28px; position:relative; overflow:hidden;
+    }
+    .glow{position:absolute; inset:-1px; border-radius:inherit; padding:1px; pointer-events:none}
+    .glow::before{content:""; position:absolute; inset:-2px; border-radius:inherit;
+      background: conic-gradient(from 180deg at 50% 50%, #fff0 0deg, #ffe08255 80deg, #fff0 160deg, #7df9ff55 220deg, #fff0 360deg);
+      filter: blur(16px); opacity:.7;}
+
+    header{display:flex; align-items:center; gap:16px; margin-bottom:16px}
+    .logo{width:54px;height:54px;border-radius:14px;background:linear-gradient(145deg,#111,#333); display:grid; place-items:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.15), 0 12px 24px rgba(0,0,0,.35)}
+    .logo svg{width:28px; height:28px; fill:var(--accent)}
+    .title{line-height:1.1}
+    h1{font-size:clamp(28px,4.6vw,42px); margin:0; letter-spacing:.4px}
+    .subtitle{margin:2px 0 0; color:var(--muted); font-weight:400}
+
+    /* big CTA album buttons */
+    .cta-grid{display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0 8px}
+    @media (min-width:740px){.cta-grid{grid-template-columns:1fr 1fr}}
+    .cta{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:16px 18px; border-radius:20px; text-decoration:none; color:var(--txt);
+      background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.18);
+      transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+      position:relative; overflow:hidden;
+    }
+    .cta:hover{transform: translateY(-2px); box-shadow:0 18px 40px rgba(0,0,0,.35); background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.08))}
+    .cta .tag{font-size:12px; letter-spacing:.6px; color:#111; background:var(--accent); padding:6px 10px; border-radius:999px; font-weight:700; display:inline-block; margin-bottom:6px}
+    .cta strong{font-size:18px}
+    .cta small{opacity:.8}
+    .cta svg{flex:0 0 36px; width:36px; height:36px; opacity:.9}
+
+    /* link buttons */
+    .links{display:grid; gap:12px; margin:16px 0}
+    .btn{
+      display:flex; align-items:center; gap:12px; text-decoration:none; color:#0b1221; font-weight:700; letter-spacing:.2px;
+      background:#fff; padding:14px 16px; border-radius:var(--radius);
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:hover{transform: translateY(-2px); box-shadow:0 14px 30px rgba(0,0,0,.22)}
+    .btn .ico{width:22px; height:22px; display:grid; place-items:center}
+    .btn .ico svg{width:100%;height:100%}
+
+    /* platform bar */
+    .platforms{margin-top:6px; display:flex; flex-wrap:wrap; gap:10px}
+    .chip{border:1px solid rgba(255,255,255,.24); color:var(--txt); padding:8px 12px; border-radius:999px; font-size:13px; background:var(--glass)}
+
+    footer{margin-top:22px; font-size:13px; color:var(--muted); text-align:center}
+    footer a{color:#fff; opacity:.9}
+
+    /* subtle sparkle */
+    .sparkle{position:absolute; inset:0; pointer-events:none; background: radial-gradient(6px 6px at var(--x,50%) var(--y,50%), #ffffff66, transparent 60%); opacity:0; transition:opacity .2s}
+    .cta:hover .sparkle{opacity:1}
+  </style>
+</head>
+<body>
+  <div class="bg-wave"></div>
+  <div class="bg-wave"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Noara Music link hub">
+      <span class="glow" aria-hidden="true"></span>
+
+      <header>
+        <div class="logo" aria-hidden="true">
+          <!-- music note icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v10.55A4 4 0 1 1 10 9V5h8V3h-6z"/></svg>
+        </div>
+        <div class="title">
+          <h1>Noara Music / Radio</h1>
+          <p class="subtitle">Të gjitha linket në një vend — albume, rrjete sociale dhe më shumë.</p>
+        </div>
+      </header>
+
+      <!-- BIG CTAs: OUT NOW albums -->
+      <div class="cta-grid">
+        <a class="cta" href="https://open.spotify.com/intl-it/album/6H51IoOsJnn1w3ZXJi6z74" target="_blank" rel="noopener">
+          <div>
+            <div class="tag">OUT NOW</div>
+            <strong>Noara Music — Festival Anthems • Vol. 1</strong><br/>
+            <small>Spotify · Apple · YouTube · TikTok</small>
+          </div>
+          <!-- decorative icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="sparkle"></span>
+        </a>
+
+        <a class="cta" href="https://open.spotify.com/intl-it/album/3JsZ8r2mixpPBaw3G9s7TQ" target="_blank" rel="noopener">
+          <div>
+            <div class="tag">OUT NOW</div>
+            <strong>Noara Music — Festival Anthems • Vol. 2</strong><br/>
+            <small>Spotify · Apple · YouTube · TikTok</small>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10.55A4 4 0 1 1 10 9V5h8V3h-6z"/></svg>
+          <span class="sparkle"></span>
+        </a>
+      </div>
+
+      <!-- Social / platform links -->
+      <div class="links">
+        <a class="btn" href="https://www.facebook.com/profile.php?id=61578736183175" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07C2 17.1 5.66 21.24 10.44 22v-7.02H7.9v-2.91h2.54v-2.22c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.62.77-1.62 1.56v1.88h2.76l-.44 2.91h-2.32V22C18.34 21.24 22 17.1 22 12.07z"/></svg></span>
+          Facebook
+        </a>
+        <a class="btn" href="https://www.youtube.com/@NoaraMusic-e8i" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2s-.2-1.6-.8-2.3c-.8-.8-1.7-.8-2.1-.9C17.4 2.6 12 2.6 12 2.6h0s-5.4 0-8.6.4c-.5.1-1.3.1-2.1.9C.6 4.6.5 6.2.5 6.2S0 8.1 0 10v4c0 1.9.5 3.8.5 3.8s.2 1.6.8 2.3c.8.8 1.9.8 2.4.9 1.8.2 7.7.4 8.2.4h.1c.5 0 6.4-.1 8.2-.4.6-.1 1.7-.1 2.4-.9.6-.7.8-2.3.8-2.3S24 15.9 24 14V10c0-1.9-.5-3.8-.5-3.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></span>
+          YouTube
+        </a>
+        <a class="btn" href="https://www.instagram.com/noaramusic.radio/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#E1306C"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.3.5.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.5 2.3.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.3-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.3.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.3-.5-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.5-2.3C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.9.5-2.3.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.3-.5C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1 .1-1.5.2-1.9.4-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.2.4-.3.9-.4 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1 .2 1.5.4 1.9.2.5.4.8.7 1.1.3.3.6.5 1.1.7.4.2.9.3 1.9.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1-.1 1.5-.2 1.9-.4.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.2-.4.3-.9.4-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1-.2-1.5-.4-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.4-.2-.9-.3-1.9-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm5.7-2.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></span>
+          Instagram
+        </a>
+        <a class="btn" href="https://www.tiktok.com/@noaramusicradio" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#000"><path d="M12.9 2h3.1c.2 2.2 1.7 3.9 4 4.1v3.1c-1.7 0-3.3-.6-4.7-1.6v6.8c0 3.9-2.6 6.6-6.4 6.6-3.5 0-6.5-2.8-6.5-6.2S5.4 8.6 8.9 8.6c.4 0 .8 0 1.2.1v3.2c-.4-.1-.8-.2-1.2-.2-1.9 0-3.3 1.4-3.3 3.2s1.5 3.2 3.4 3.2c2 .1 3.3-1.3 3.3-3.3V2z"/></svg></span>
+          TikTok
+        </a>
+        <a class="btn" href="https://open.spotify.com/user/31isb3v6uqgf6kflyauu7etnkjm4" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#1DB954"><path d="M12 1.99A10.01 10.01 0 1 0 22 12 10 10 0 0 0 12 2Zm4.58 14.63a.75.75 0 0 1-1.03.25 11.6 11.6 0 0 0-6.1-1.24 9.3 9.3 0 0 0-3.79.84.75.75 0 1 1-.62-1.36c1.43-.65 3.04-.98 4.72-.98a13.1 13.1 0 0 1 6.9 1.4.75.75 0 0 1 .32 1.09Zm1.38-3.16a.9.9 0 0 1-1.24.3 13.8 13.8 0 0 0-7.33-1.49 11 11 0 0 0-4.46 1 .9.9 0 1 1-.77-1.63 12.8 12.8 0 0 1 5.2-1.17 15.6 15.6 0 0 1 8.29 1.68.9.9 0 0 1 .31 1.31Zm.1-3.36a1 1 0 0 1-1.36.36C14.6 7.3 9.5 7 6.6 8.28a1 1 0 1 1-.8-1.83c3.5-1.53 9.2-1.2 12.7.9a1 1 0 0 1 .36 1.39Z"/></svg></span>
+          Spotify
+        </a>
+        <a class="btn" href="mailto:armandnezha82@gmail.com" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#111"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg></span>
+          Na kontaktoni
+        </a>
+      </div>
+
+      <div class="platforms" aria-label="platformat disponibile">
+        <span class="chip">Spotify</span>
+        <span class="chip">Apple Music</span>
+        <span class="chip">YouTube</span>
+        <span class="chip">TikTok</span>
+        <span class="chip">Instagram</span>
+      </div>
+
+      <footer>
+        © <span id="y"></span> Noara Music — Të gjitha të drejtat e rezervuara • Ndërtuar me ❤️ nga Noara Music
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // dynamic year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // fancy sparkle follow
+    document.querySelectorAll('.cta').forEach(el=>{
+      el.addEventListener('pointermove', e=>{
+        const r = el.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width * 100).toFixed(2) + '%';
+        const y = ((e.clientY - r.top) / r.height * 100).toFixed(2) + '%';
+        el.style.setProperty('--x', x);
+        el.style.setProperty('--y', y);
+      });
+    });
+  </script>
+</body>
+</html>
